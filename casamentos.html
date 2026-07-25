@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Casamentos | Ateliê Encanto</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --cream:#fbf8f3;
+      --forest:#31453a;
+      --gold:#b99868;
+      --ink:#2e312d;
+      --rose:#ead7d0;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 93%; }
+    body {
+      margin: 0;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+    }
+    .serif { font-family: 'Playfair Display', serif; }
+
+    .site-header {
+      background: rgba(251,248,243,.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(234,223,216,.65);
+      transition: all .35s ease;
+    }
+    .site-header.scrolled {
+      box-shadow: 0 8px 28px rgba(49,69,58,.08);
+    }
+
+    .section-eyebrow {
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      font-size:.72rem;
+      font-weight:700;
+      color:var(--gold);
+    }
+
+    .gallery-card {
+      overflow: hidden;
+      cursor: pointer;
+      border-radius: 20px;
+      position: relative;
+      background: #fff;
+      box-shadow: 0 8px 24px rgba(49,69,58,.08);
+      transition: transform .35s ease, box-shadow .35s ease;
+    }
+    .gallery-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(49,69,58,.14);
+    }
+    .gallery-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .55s ease, filter .4s ease;
+      display: block;
+    }
+    .gallery-card:hover img {
+      transform: scale(1.07);
+      filter: brightness(.78);
+    }
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity .35s ease;
+    }
+    .gallery-card:hover .gallery-overlay {
+      opacity: 1;
+    }
+
+    .reveal {
+      opacity:0;
+      transform: translateY(28px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+    .reveal.visible {
+      opacity:1;
+      transform: translateY(0);
+    }
+
+    .modal-backdrop {
+      background: rgba(24,28,24,.82);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-back {
+      background: transparent;
+      color: var(--forest);
+      border: 1px solid rgba(49,69,58,.25);
+      transition: all .25s ease;
+    }
+    .btn-back:hover {
+      border-color: var(--forest);
+      background: #fff;
+      transform: translateY(-2px);
+    }
+
+    .hero-band {
+      background:
+        radial-gradient(circle at 10% 50%, rgba(234,215,208,.55), transparent 30%),
+        radial-gradient(circle at 90% 20%, rgba(185,152,104,.12), transparent 25%),
+        linear-gradient(135deg, #fbf8f3 0%, #f5ede6 100%);
+      border-bottom: 1px solid rgba(234,223,216,.7);
+    }
+
+    .floating-whatsapp {
+      box-shadow: 0 12px 28px rgba(27,129,76,.28);
+      animation: pulseSoft 2.5s infinite;
+    }
+    @keyframes pulseSoft {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header id="siteHeader" class="site-header fixed top-0 left-0 right-0 z-40 w-full">
+    <div class="max-w-7xl mx-auto px-8 lg:px-16 py-4 flex items-center justify-between">
+      <a href="atelie-encanto.html" class="flex flex-col leading-none">
+        <span class="serif text-[1.2rem] text-[#31453a] font-semibold">Ateliê Encanto</span>
+        <span class="text-[0.58rem] tracking-[0.28em] uppercase text-[#9b7b4d] mt-0.5 font-bold">PAPELARIA AFETIVA</span>
+      </a>
+      <a href="atelie-encanto.html#galeria" class="btn-back inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        Voltar ao portfólio
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO BAND -->
+  <section class="hero-band pt-28 pb-16">
+    <div class="max-w-7xl mx-auto px-8 lg:px-16 text-center reveal">
+      <div class="section-eyebrow mb-4">PORTFÓLIO · CASAMENTOS</div>
+      <h1 class="serif text-[#31453a] text-[2.2rem] md:text-[3.4rem] leading-tight font-semibold">Papelaria para o seu grande dia</h1>
+      <p class="text-[#667068] text-base leading-7 mt-5 max-w-2xl mx-auto">Convites, cardápios, tags e lembranças criadas com delicadeza para tornar cada detalhe do seu casamento inesquecível.</p>
+      <div class="mt-8 inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/80 border border-[#e8ddd6] text-sm text-[#7a6b55]">
+        <i data-lucide="images" class="w-4 h-4 text-[#b99868]"></i>
+        10 trabalhos selecionados
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY GRID -->
+  <section class="py-16 lg:py-24 bg-[#f8f3ee]">
+    <div class="max-w-7xl mx-auto px-8 lg:px-16">
+
+      <!-- Row 1 — 3 columns -->
+      <div class="grid md:grid-cols-3 gap-5 mb-5">
+        <button class="gallery-card h-72 md:h-80 reveal" data-src="https://images.pexels.com/photos/13204646/pexels-photo-13204646.jpeg" data-caption="Convite com flores delicadas">
+          <img loading="lazy" src="https://images.pexels.com/photos/13204646/pexels-photo-13204646.jpeg" alt="Convite de casamento com flores e taças">
+          <div class="gallery-overlay">
+            <div class="w-12 h-12 rounded-full bg-white/90 flex items-center justify-center text-[#31453a]">
+              <i data-lucide="maximize-2" class="w-5 h-5"></i>
+            </div>
+          </div>
+          <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/50 to-transparent text-white text-left">
+            <p class="text-sm font-semibold">Convite com flores delicadas</p>
+          </div>
+        </button>
+
+        <button class="gallery-card h-72 md:h-80 reveal" data-src="https://images.pexels.com/photos/11503482/pexels-photo-11503482.jpeg" data-caption="Convite com caligrafia artística">
+          <img loading="lazy" src="https://images.pexels.com/photos/11503482/pexels-photo-11503482.jpeg" alt="Convite de casamento com caligrafia e flores rosas">
+          <div class="gallery-overlay">
+            <div class="w-12 h-12 rounded-full bg-white/90 flex items-center justify-center text-[#31453a]">
+              <i data-lucide="maximize-2" class="w-5 h-5"></i>
+            </div>
+          </div>
+          <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/50 to-transparent text-white text-left">
+            <p class="text-sm font-semibold">Convite com caligrafia artística</p>
+          </div>
+        </button>
+
+        <button class="gallery-card h-72 md:h-80 reveal" data-src="https://images.pexels.com/photos/14961288/pexels-photo-14961288.jpeg" data-caption="Envelope floral com arte aquarela">
+          <img loading="lazy" src="https://images.pexels.com/photos/14961288/pexels-photo-14961288.jpeg" alt="Convite de casamento com arte floral em envelope cinza">
+          <div class="gallery-overlay">
+            <div class="w-12 h-12 rounded-full bg-white/90 flex items-center justify-center text-[#31453a]">
+              <i data-lucide="maximize-2" class="w-5 h-5"></i>
+            </div>
+          </div>
+          <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/50 to-transparent text-white text-left">
+            <p class="text-sm font-semibold">Envelope floral com arte aquarela</p>
+          </div>
+        </button>
+      </div>
+
+      <!-- Row 2 — 2 columns (destaque) -->
+      <div class="grid md:grid-cols-2 gap-5 mb-5">
+        <button class="gallery-card h-80 md:h-[420px] reveal" data-src="https://images.pexels.com/photos/11655012/pexels-photo-11655012.jpeg" data-caption="Cardápio rústico com eucalipto">
+          <img loading="lazy" src="https://images.pexels.com/photos/11655012/pexels-photo-11655012.jpeg" alt="Cardápio de casamento com eucalipto em mesa rústica">
+          <div class="gallery-overlay">
+            <div class="w-12 h-12 rounded-full bg-white/90 flex items-center justify-center text-[#31453a]">
+              <i data-lucide="maximize-2" class="w-5 h-5"></i>
+            </div>
+          </div>
+          <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/50 to-transparent text-white text-left">
+            <p class="text-sm font-semibold">Cardápio rústico com eucalipto</p>
+          </div>
+        </button>
+
+        <button class="gallery-card h-80 md:h-[420px] reveal" data-src="https://images.pexels.com/photos/5014589/pexels-photo-5014589.jpeg" data-caption="Cardápio romântico com flores">
+          <img loading="lazy" src="https://images.pexels.com/photos/5014589/pexels-photo-5014589.jpeg" alt="Cardápio de casamento ao lado de buquê floral">
+          <div class="gallery-overlay">
+            <div class="w-12 h-12 rounded-full bg-white/90 flex items-center justify-center text-[#31453a]">
+              <i data-lucide="maximize-2" class="w-5 h-5"></i>
+            </div>
+          </div>
+          <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/50 to-transparent text-white text-left">
+            <p class="text-sm font-semibold">Cardápio romântico com flores</p>
+          </div>
+        </button>
+      </div>
+
+      <!-- Row 3 — 3 columns -->
+      <div class="grid md:grid-cols-3 gap-5 mb-5">
+        <button class="gallery-card h-72 md:h-80 reveal" data-src="https://images.pexels.com/photos/11650189/pexels-photo-11650189.jpeg" data-caption="Kit papelaria com envelope e flores">
+          <img loading="lazy" src="https://images.pexels.com/photos/11650189/pexels-photo-11650189.jpeg" alt="Kit de papelaria de casamento com envelope e flores">
+          <div class="gallery-overlay">
+            <div class="w-12 h-12 rounded-full bg-white/90 flex items-center justify-center text-[#31453a]">
+              <i data-lucide="maximize-2" class="w-5 h-5"></i>
+            </div>
+          </div>
+          <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/50 to-transparent text-white text-left">
+            <p class="text-sm font-semibold">Kit papelaria com envelope e flores</p>
+          </div>
+        </button>
+
+        <button class="gallery-card h-72 md:h-80 reveal" data-src="https://images.pexels.com/photos/8101480/pexels-photo-8101480.jpeg" data-caption="Tags personalizadas para lembranças">
+          <img loading="lazy" src="https://images.pexels.com/photos/8101480/pexels-photo-8101480.jpeg" alt="Tags kraft personalizadas com ramo de oliva">
+          <div class="gallery-overlay">
+            <div class="w-12 h-12 rounded-full bg-white/90 flex items-center justify-center text-[#31453a]">
+              <i data-lucide="maximize-2" class="w-5 h-5"></i>
+            </div>
+          </div>
+          <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/50 to-transparent text-white text-left">
+            <p class="text-sm font-semibold">Tags personalizadas para lembranças</p>
+          </div>
+        </button>
+
+        <button class="gallery-card h-72 md:h-80 reveal" data-src="https://images.pexels.com/photos/20856313/pexels-photo-20856313.jpeg" data-caption="Lembranças com laços dourados">
+          <img loading="lazy" src="https://images.pexels.com/photos/20856313/pexels-photo-20856313.jpeg" alt="Lembranças de casamento embrulhadas com fita dourada">
+          <div class="gallery-overlay">
+            <div class="w-12 h-12 rounded-full bg-white/90 flex items-center justify-center text-[#31453a]">
+              <i data-lucide="maximize-2" class="w-5 h-5"></i>
+            </div>
+          </div>
+          <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/50 to-transparent text-white text-left">
+            <p class="text-sm font-semibold">Lembranças com laços dourados</p>
+          </div>
+        </button>
+      </div>
+
+      <!-- Row 4 — 2 columns -->
+      <div class="grid md:grid-cols-2 gap-5">
+        <button class="gallery-card h-72 md:h-80 reveal" data-src="https://images.pexels.com/photos/6815418/pexels-photo-6815418.jpeg" data-caption="Mesa de doces com papelaria temática">
+          <img loading="lazy" src="https://images.pexels.com/photos/6815418/pexels-photo-6815418.jpeg" alt="Mesa de doces de casamento com decoração personalizada">
+          <div class="gallery-overlay">
+            <div class="w-12 h-12 rounded-full bg-white/90 flex items-center justify-center text-[#31453a]">
+              <i data-lucide="maximize-2" class="w-5 h-5"></i>
+            </div>
+          </div>
+          <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/50 to-transparent text-white text-left">
+            <p class="text-sm font-semibold">Mesa de doces com papelaria temática</p>
+          </div>
+        </button>
+
+        <button class="gallery-card h-72 md:h-80 reveal" data-src="https://images.pexels.com/photos/7826289/pexels-photo-7826289.jpeg" data-caption="Topo de bolo dourado comemorativo">
+          <img loading="lazy" src="https://images.pexels.com/photos/7826289/pexels-photo-7826289.jpeg" alt="Bolo de casamento com topo personalizado dourado">
+          <div class="gallery-overlay">
+            <div class="w-12 h-12 rounded-full bg-white/90 flex items-center justify-center text-[#31453a]">
+              <i data-lucide="maximize-2" class="w-5 h-5"></i>
+            </div>
+          </div>
+          <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/50 to-transparent text-white text-left">
+            <p class="text-sm font-semibold">Topo de bolo dourado comemorativo</p>
+          </div>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="py-20 bg-[#31453a] text-white text-center">
+    <div class="max-w-2xl mx-auto px-5 reveal">
+      <div class="section-eyebrow mb-4 text-[#d9bd90]">VAMOS CRIAR JUNTOS?</div>
+      <h2 class="serif text-[1.9rem] md:text-[2.6rem] leading-tight font-semibold">Seu casamento merece papelaria única</h2>
+      <p class="text-[#dfe6df] leading-7 mt-4">Entre em contato e receba um orçamento personalizado para o seu grande dia.</p>
+      <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="atelie-encanto.html#contato" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full bg-white text-[#31453a] text-sm font-semibold hover:bg-[#f5ede6] transition">
+          Solicitar orçamento
+        </a>
+        <a href="https://wa.me/5544999999999" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full border border-white/30 text-white text-sm font-semibold hover:bg-white/10 transition">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          Falar no WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#24352d] text-white py-8 text-center text-sm text-[#aeb9b0]">
+    <p>© 2026 Ateliê Encanto. Todos os direitos reservados. · Maringá - PR</p>
+  </footer>
+
+  <!-- FLOATING WHATSAPP -->
+  <a href="https://wa.me/5544999999999" target="_blank" rel="noopener noreferrer"
+     class="floating-whatsapp fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center">
+    <i data-lucide="message-circle" class="w-6 h-6"></i>
+  </a>
+
+  <!-- MODAL -->
+  <div id="galleryModal" class="hidden fixed inset-0 z-50 modal-backdrop items-center justify-center p-4">
+    <button id="closeModal" type="button" class="absolute top-5 right-5 text-white p-2 hover:scale-110 transition" aria-label="Fechar">
+      <i data-lucide="x" class="w-7 h-7"></i>
+    </button>
+    <div class="max-w-5xl w-full flex flex-col items-center gap-3">
+      <img id="modalImg" src="" alt="" class="max-h-[82vh] w-auto max-w-full rounded-2xl shadow-2xl object-contain">
+      <p id="modalCaption" class="text-white/80 text-sm serif italic"></p>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    // Header scroll
+    const header = document.getElementById('siteHeader');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    // Reveal on scroll
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    revealEls.forEach(el => observer.observe(el));
+
+    // Gallery modal
+    const modal = document.getElementById('galleryModal');
+    const modalImg = document.getElementById('modalImg');
+    const modalCaption = document.getElementById('modalCaption');
+    const closeModal = document.getElementById('closeModal');
+
+    document.querySelectorAll('.gallery-card').forEach(card => {
+      card.addEventListener('click', () => {
+        modalImg.src = card.dataset.src;
+        modalImg.alt = card.dataset.caption || '';
+        modalCaption.textContent = card.dataset.caption || '';
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    function hideModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      modalImg.src = '';
+      document.body.style.overflow = '';
+    }
+    closeModal.addEventListener('click', hideModal);
+    modal.addEventListener('click', e => { if (e.target === modal) hideModal(); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !modal.classList.contains('hidden')) hideModal();
+    });
+  </script>
+</body>
+</html>
